@@ -17,8 +17,31 @@ import type {
   WorkspaceRole,
 } from '../types';
 
-export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || '/api';
+const SERVER_URL_KEY = 'tasksphere_server_url';
+
+export function getCustomServerUrl(): string {
+  return (localStorage.getItem(SERVER_URL_KEY) || '').trim().replace(/\/+$/, '');
+}
+
+export function setCustomServerUrl(url: string) {
+  const cleaned = url.trim().replace(/\/+$/, '').replace(/\/api$/i, '');
+  if (cleaned) localStorage.setItem(SERVER_URL_KEY, cleaned);
+  else localStorage.removeItem(SERVER_URL_KEY);
+}
+
+export function getApiBaseUrl(): string {
+  const custom = getCustomServerUrl();
+  if (custom) return `${custom}/api`;
+  return import.meta.env.VITE_API_BASE_URL || '/api';
+}
+
+export function getWsUrl(): string {
+  const custom = getCustomServerUrl();
+  if (custom) return `${custom}/ws`;
+  return import.meta.env.VITE_WS_URL || '/ws';
+}
+
+export const API_BASE_URL = getApiBaseUrl();
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
@@ -27,6 +50,7 @@ export const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
+  config.baseURL = getApiBaseUrl();
   const token = localStorage.getItem('tasksphere_token');
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;

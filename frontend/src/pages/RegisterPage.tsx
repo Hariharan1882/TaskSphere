@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
-import { Layers, ArrowRight } from 'lucide-react';
+import { Layers, ArrowRight, Server } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getErrorMessage } from '../services/api';
+import { ServerConfigModal } from '../components/ui/ServerConfigModal';
 import toast from 'react-hot-toast';
 
 interface RegisterForm {
@@ -17,6 +18,7 @@ export const RegisterPage: React.FC = () => {
   const { register: registerUser } = useAuth();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+  const [serverOpen, setServerOpen] = useState(false);
   const { register, handleSubmit, formState: { errors } } = useForm<RegisterForm>();
 
   const onSubmit = async (data: RegisterForm) => {
@@ -97,7 +99,19 @@ export const RegisterPage: React.FC = () => {
             Sign in
           </Link>
         </p>
+
+        <div className="mt-4 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setServerOpen(true)}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition"
+          >
+            <Server className="h-3.5 w-3.5" /> Configure Backend Server URL
+          </button>
+        </div>
       </div>
+
+      <ServerConfigModal open={serverOpen} onClose={() => setServerOpen(false)} />
     </div>
   );
 };

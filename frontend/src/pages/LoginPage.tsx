@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
-import { Layers, ArrowRight, Eye, EyeOff, ShieldCheck, Zap, Smartphone } from 'lucide-react';
+import { Layers, ArrowRight, Eye, EyeOff, ShieldCheck, Zap, Smartphone, Server } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getErrorMessage } from '../services/api';
+import { ServerConfigModal } from '../components/ui/ServerConfigModal';
 import toast from 'react-hot-toast';
 
 interface LoginForm {
@@ -16,6 +17,7 @@ export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
   const [showPw, setShowPw] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [serverOpen, setServerOpen] = useState(false);
   const { register, handleSubmit, setValue, formState: { errors } } = useForm<LoginForm>();
 
   const onSubmit = async (data: LoginForm) => {
@@ -143,8 +145,20 @@ export const LoginPage: React.FC = () => {
               Create an account
             </Link>
           </p>
+
+          <div className="mt-4 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setServerOpen(true)}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition"
+            >
+              <Server className="h-3.5 w-3.5" /> Configure Backend Server URL
+            </button>
+          </div>
         </div>
       </div>
+
+      <ServerConfigModal open={serverOpen} onClose={() => setServerOpen(false)} />
     </div>
   );
 };

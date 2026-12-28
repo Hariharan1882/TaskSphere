@@ -1,12 +1,11 @@
 import { Client, IMessage } from '@stomp/stompjs';
 import SockJS from 'sockjs-client';
 import type { NotificationDto, RealtimeEvent } from '../types';
-
-const WS_URL = import.meta.env.VITE_WS_URL || '/ws';
+import { getWsUrl } from './api';
 
 export function createStompClient(onConnectChange?: (connected: boolean) => void): Client {
   const client = new Client({
-    webSocketFactory: () => new SockJS(WS_URL),
+    webSocketFactory: () => new SockJS(getWsUrl()),
     reconnectDelay: 4000,
     heartbeatIncoming: 10000,
     heartbeatOutgoing: 10000,

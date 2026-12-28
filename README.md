@@ -8,9 +8,16 @@
 [![Capacitor](https://img.shields.io/badge/Capacitor-7_Android-119eff?style=flat-square&logo=capacitor&logoColor=white)](https://capacitorjs.com)
 [![WebSockets](https://img.shields.io/badge/WebSockets-STOMP%2FSockJS-059669?style=flat-square)](https://spring.io/guides/gs/messaging-stomp-websocket)
 
-**TaskSphere** is a production-ready, full-stack team productivity platform built with **React + Vite + TypeScript + Tailwind CSS**, **Java 21 + Spring Boot 3.4**, **Cloud PostgreSQL + Flyway**, **STOMP WebSockets**, and **Capacitor 7 Android**.
+**TaskSphere** is a production-ready, full-stack team productivity platform built with **React + Vite + TypeScript + Tailwind CSS**, **Java 21 + Spring Boot 3.4**, **Neon Cloud PostgreSQL + Flyway**, **STOMP WebSockets**, and **Capacitor 7 Android**.
 
-Both the web application and Android APK connect to the **same REST API, WebSocket broker, and Cloud PostgreSQL database**.
+Both the web application and Android APK connect to the **same REST API, WebSocket broker, and isolated Neon Cloud PostgreSQL database (`tasksphere_db`)**.
+
+### Live Cloud Deployment
+- **Backend API Health:** https://tasksphere-backend-9hou.onrender.com/api/health
+- **Interactive Swagger Docs:** https://tasksphere-backend-9hou.onrender.com/swagger-ui.html
+- **Cloud Database:** Neon PostgreSQL 16 (Singapore `ap-southeast-1`, isolated `tasksphere_db` — no 30-day expiry)
+- **Demo Login:** `aarav@tasksphere.io` / `TaskSphere@123` *(or register your own account)*
+- **Android APK:** Download from **Actions → Build TaskSphere Android APK → Artifacts → `tasksphere-debug-apk`** (pre-connected to the live cloud backend, plus an in-app **Configure Backend Server URL** switcher)
 
 ---
 
@@ -89,7 +96,7 @@ TaskSphere/
 - **Notifications**: Real-time WebSocket bell alerts, unread badge counter, mark-read and mark-all-read.
 - **Executive Dashboard**: KPI summary cards, Recharts Bar & Donut visualizations, upcoming deliverables, and live activity feed.
 - **Light & Dark Theme**: Clean Slate + Teal design system with persisted mode toggle.
-- **Android Mobile App**: Capacitor 7 integration with bottom navigation, hardware back-button handling, safe-area insets, and automated APK builds via GitHub Actions.
+- **Android Mobile App**: Capacitor 7 integration with native Kanban column tab pills (`To Do`, `In Progress`, `In Review`, `Done`), floating quick-add `+` button (FAB), pill-highlighted bottom navigation bar, direct Settings access, live sync dot, in-app **Backend Server URL** configurator with Test Connection, 90s cold-start handling (`"Waking up cloud server..."`), hardware back-button handling, safe-area insets, and automated APK builds via GitHub Actions.
 
 ---
 

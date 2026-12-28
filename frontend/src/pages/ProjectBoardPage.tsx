@@ -145,7 +145,7 @@ export const ProjectBoardPage: React.FC = () => {
   }
 
   return (
-    <div className="flex flex-col h-full space-y-4">
+    <div className="flex flex-col space-y-4 pb-20 md:pb-0">
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">
@@ -248,7 +248,7 @@ export const ProjectBoardPage: React.FC = () => {
       {view === 'board' ? (
         <>
           {/* Mobile Column Switcher Tabs */}
-          <div className="flex md:hidden gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
+          <div className="flex md:hidden shrink-0 items-center gap-2 overflow-x-auto no-scrollbar py-1 -mx-1 px-1">
             {COLUMNS.map((status) => {
               const count = filteredTasks.filter((t) => t.status === status).length;
               const meta = STATUS_META[status];

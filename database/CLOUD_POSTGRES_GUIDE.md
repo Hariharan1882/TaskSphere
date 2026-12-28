@@ -9,7 +9,8 @@ TaskSphere works out of the box with any managed **Cloud PostgreSQL** provider �
 ## Option 1: Neon (Recommended — Free Forever Tier, Instant Setup)
 1. Go to [neon.tech](https://neon.tech) and sign in with GitHub.
 2. Click **Create Project** → name it `tasksphere-db` → select **PostgreSQL 16**.
-3. Copy your **Connection String** (looks like `postgresql://user:pass@ep-xxxx.aws.neon.tech/neondb?sslmode=require`).
+   - *Sharing an existing Neon cluster with other projects?* Run `CREATE DATABASE tasksphere_db;` so TaskSphere's tables (`users`, `notifications`, `flyway_schema_history`, etc.) stay 100% isolated from your other apps.
+3. Copy your **Connection String** (looks like `postgresql://user:pass@ep-xxxx.aws.neon.tech/tasksphere_db?sslmode=require`).
 4. Set these backend environment variables:
    ```env
    SPRING_PROFILES_ACTIVE=cloud

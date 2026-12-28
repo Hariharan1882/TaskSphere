@@ -28,8 +28,10 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android SDK licenses
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
 
       - name: Install frontend dependencies & build web bundle
         working-directory: frontend
@@ -37,10 +39,10 @@ jobs:
           VITE_API_BASE_URL: ${{ secrets.API_BASE_URL || 'http://10.0.2.2:8080/api' }}
           VITE_WS_URL: ${{ secrets.WS_URL || 'http://10.0.2.2:8080/ws' }}
         run: |
-          npm install
+          npm ci --no-audit --no-fund
           npm run build
 
-      - name: Add/Sync Capacitor Android project
+      - name: Sync Capacitor Android project
         working-directory: frontend
         run: |
           if [ ! -d "android" ]; then
@@ -50,7 +52,9 @@ jobs:
 
       - name: Build Debug APK
         working-directory: frontend/android
-        run: ./gradlew assembleDebug
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload TaskSphere APK artifact
         uses: actions/upload-artifact@v4

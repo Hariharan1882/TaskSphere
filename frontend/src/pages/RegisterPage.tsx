@@ -23,6 +23,9 @@ export const RegisterPage: React.FC = () => {
 
   const onSubmit = async (data: RegisterForm) => {
     setLoading(true);
+    const wakeTimer = setTimeout(() => {
+      toast('Waking up cloud server (first load may take ~40s)...', { icon: '⏳', duration: 6000 });
+    }, 4000);
     try {
       await registerUser(data.fullName, data.email, data.password, data.jobTitle);
       toast.success('Account created! Welcome to TaskSphere.');
@@ -30,6 +33,7 @@ export const RegisterPage: React.FC = () => {
     } catch (err) {
       toast.error(getErrorMessage(err));
     } finally {
+      clearTimeout(wakeTimer);
       setLoading(false);
     }
   };

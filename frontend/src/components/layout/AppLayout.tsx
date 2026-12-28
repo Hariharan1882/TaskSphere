@@ -198,22 +198,28 @@ export const AppLayout: React.FC = () => {
       {/* Main Content Area */}
       <div className="flex flex-1 flex-col min-w-0 overflow-hidden">
         {/* Top Bar */}
-        <header className="safe-top flex h-14 lg:h-16 shrink-0 items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur px-4 lg:px-6">
+        <header className="safe-top flex h-14 lg:h-16 shrink-0 items-center justify-between gap-3 border-b border-slate-200/80 dark:border-slate-800/80 glass-bar px-4 lg:px-6">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="flex lg:hidden h-8 w-8 items-center justify-center rounded-lg bg-teal-600 text-white">
+            <div className="flex lg:hidden h-8 w-8 items-center justify-center rounded-xl bg-teal-600 text-white shadow-sm">
               <Layers className="h-4 w-4" />
             </div>
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
-                {activeWorkspace?.name || 'TaskSphere'}
-              </p>
+              <div className="flex items-center gap-1.5">
+                <p className="truncate text-sm font-bold tracking-tight text-slate-900 dark:text-white">
+                  {activeWorkspace?.name || 'TaskSphere'}
+                </p>
+                <span
+                  className={`lg:hidden h-2 w-2 shrink-0 rounded-full ${wsConnected ? 'bg-emerald-500' : 'bg-slate-400'}`}
+                  title={wsConnected ? 'Live sync active' : 'Offline'}
+                />
+              </div>
               <p className="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400">
                 Real-time collaboration across web & Android
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             {/* Live Sync Indicator */}
             <span
               className={`hidden sm:inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium border ${
@@ -229,15 +235,23 @@ export const AppLayout: React.FC = () => {
 
             <button
               onClick={toggleTheme}
-              className="rounded-lg border border-slate-200 dark:border-slate-700 p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              className="rounded-xl border border-slate-200 dark:border-slate-700 p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition"
               aria-label="Toggle theme"
             >
               {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
 
             <NavLink
+              to="/settings"
+              className="lg:hidden rounded-xl border border-slate-200 dark:border-slate-700 p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition"
+              aria-label="Settings"
+            >
+              <Settings className="h-4 w-4" />
+            </NavLink>
+
+            <NavLink
               to="/notifications"
-              className="relative rounded-lg border border-slate-200 dark:border-slate-700 p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              className="relative rounded-xl border border-slate-200 dark:border-slate-700 p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition"
               aria-label="Notifications"
             >
               <Bell className="h-4 w-4" />
@@ -251,20 +265,20 @@ export const AppLayout: React.FC = () => {
         </header>
 
         {/* Page body */}
-        <main className="flex-1 overflow-y-auto px-4 py-5 pb-24 lg:px-6 lg:py-6 lg:pb-6">
+        <main className="flex-1 overflow-y-auto px-4 py-4 pb-24 lg:px-6 lg:py-6 lg:pb-6">
           <Outlet />
         </main>
 
-        {/* Mobile Bottom Navigation */}
-        <nav className="safe-bottom fixed bottom-0 left-0 right-0 z-30 flex lg:hidden items-center justify-around border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur px-1 py-1.5">
+        {/* Mobile Bottom Navigation (native pill style) */}
+        <nav className="safe-bottom fixed bottom-0 left-0 right-0 z-30 flex lg:hidden items-center justify-around border-t border-slate-200/80 dark:border-slate-800/80 glass-bar px-2 py-1.5 shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
           {NAV_ITEMS.slice(0, 5).map(({ to, label, icon: Icon }) => (
             <NavLink
               key={to}
               to={to}
               className={({ isActive }) =>
-                `relative flex flex-col items-center gap-0.5 rounded-lg px-2.5 py-1.5 text-[10px] font-medium transition ${
+                `relative flex flex-col items-center gap-0.5 rounded-xl px-3 py-1.5 text-[10px] font-semibold transition-all active:scale-95 ${
                   isActive
-                    ? 'text-teal-600 dark:text-teal-400'
+                    ? 'text-teal-700 dark:text-teal-300 bg-teal-50/90 dark:bg-teal-950/70'
                     : 'text-slate-500 dark:text-slate-400'
                 }`
               }
@@ -272,7 +286,7 @@ export const AppLayout: React.FC = () => {
               <Icon className="h-5 w-5" />
               <span>{label}</span>
               {to === '/notifications' && unreadCount > 0 && (
-                <span className="absolute right-2 top-1 h-2 w-2 rounded-full bg-rose-600" />
+                <span className="absolute right-2.5 top-1 h-2 w-2 rounded-full bg-rose-600 ring-2 ring-white dark:ring-slate-900" />
               )}
             </NavLink>
           ))}

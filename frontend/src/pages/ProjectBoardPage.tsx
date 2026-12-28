@@ -39,6 +39,7 @@ export const ProjectBoardPage: React.FC = () => {
   const [tasks, setTasks] = useState<TaskDto[]>([]);
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState<'board' | 'list'>('board');
+  const [activeMobileCol, setActiveMobileCol] = useState<TaskStatus>('TODO');
 
   const [search, setSearch] = useState('');
   const [priorityFilter, setPriorityFilter] = useState<TaskPriority | ''>('');
@@ -245,7 +246,38 @@ export const ProjectBoardPage: React.FC = () => {
 
       {/* Kanban Board View */}
       {view === 'board' ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-start">
+        <>
+          {/* Mobile Column Switcher Tabs */}
+          <div className="flex md:hidden gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
+            {COLUMNS.map((status) => {
+              const count = filteredTasks.filter((t) => t.status === status).length;
+              const meta = STATUS_META[status];
+              const active = activeMobileCol === status;
+              return (
+                <button
+                  key={status}
+                  onClick={() => setActiveMobileCol(status)}
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-all active:scale-95 border ${
+                    active
+                      ? 'bg-teal-600 text-white border-teal-600 shadow-sm'
+                      : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                  }`}
+                >
+                  <span className={`h-2 w-2 rounded-full ${active ? 'bg-white' : meta.dot}`} />
+                  {meta.label}
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none ${
+                      active ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-start">
           {COLUMNS.map((status) => {
             const colTasks = filteredTasks
               .filter((t) => t.status === status)
@@ -268,7 +300,7 @@ export const ProjectBoardPage: React.FC = () => {
                   if (id) handleMove(id, status);
                   setDraggingId(null);
                 }}
-                className={`flex flex-col rounded-xl border p-3 min-h-[260px] transition ${
+                className={`${activeMobileCol === status ? 'flex' : 'hidden md:flex'} flex-col rounded-2xl border p-3 min-h-[260px] transition ${
                   isOver
                     ? 'border-teal-500 bg-teal-50/40 dark:bg-teal-950/20'
                     : 'border-slate-200/80 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/50'
@@ -385,7 +417,8 @@ export const ProjectBoardPage: React.FC = () => {
               </div>
             );
           })}
-        </div>
+          </div>
+        </>
       ) : (
         /* Table List View */
         <div className="card overflow-hidden">
@@ -438,6 +471,18 @@ export const ProjectBoardPage: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* Mobile Floating Action Button */}
+      <button
+        onClick={() => {
+          setCreateStatus(activeMobileCol);
+          setCreateOpen(true);
+        }}
+        className="md:hidden fixed right-4 bottom-20 z-20 flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-600 text-white shadow-elevated hover:bg-teal-700 active:scale-95 transition"
+        aria-label="Quick add task"
+      >
+        <Plus className="h-6 w-6" />
+      </button>
 
       <CreateTaskModal
         open={createOpen}

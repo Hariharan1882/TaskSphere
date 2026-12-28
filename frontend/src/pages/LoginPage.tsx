@@ -22,6 +22,9 @@ export const LoginPage: React.FC = () => {
 
   const onSubmit = async (data: LoginForm) => {
     setLoading(true);
+    const wakeTimer = setTimeout(() => {
+      toast('Waking up cloud server (first load may take ~40s)...', { icon: '⏳', duration: 6000 });
+    }, 4000);
     try {
       await login(data.email, data.password);
       toast.success('Welcome back to TaskSphere');
@@ -29,6 +32,7 @@ export const LoginPage: React.FC = () => {
     } catch (err) {
       toast.error(getErrorMessage(err, 'Invalid email or password.'));
     } finally {
+      clearTimeout(wakeTimer);
       setLoading(false);
     }
   };

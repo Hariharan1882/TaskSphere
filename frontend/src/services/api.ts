@@ -46,7 +46,7 @@ export const API_BASE_URL = getApiBaseUrl();
 export const api = axios.create({
   baseURL: API_BASE_URL,
   headers: { 'Content-Type': 'application/json' },
-  timeout: 20000,
+  timeout: 90000,
 });
 
 api.interceptors.request.use((config) => {
@@ -76,7 +76,8 @@ export function getErrorMessage(err: unknown, fallback = 'Something went wrong. 
       return Object.values(data.details)[0];
     }
     if (data?.message) return data.message;
-    if (!err.response) return 'Cannot reach the server. Check your network connection or backend URL.';
+    if (err.code === 'ECONNABORTED') return 'Cloud server is still waking up. Please wait a few seconds and try again.';
+    if (!err.response) return 'Cannot reach the server. Check your internet connection or tap Configure Backend Server URL.';
   }
   return fallback;
 }

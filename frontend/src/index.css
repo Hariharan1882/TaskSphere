@@ -63,3 +63,16 @@
 .safe-top {
   padding-top: env(safe-area-inset-top, 0px);
 }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.glass-bar {
+  @apply bg-white/90 dark:bg-slate-900/90 backdrop-blur-md;
+}
+

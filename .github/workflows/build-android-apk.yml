@@ -1,0 +1,59 @@
+name: Build TaskSphere Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/build-android-apk.yml'
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: frontend/package.json
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install frontend dependencies & build web bundle
+        working-directory: frontend
+        env:
+          VITE_API_BASE_URL: ${{ secrets.API_BASE_URL || 'http://10.0.2.2:8080/api' }}
+          VITE_WS_URL: ${{ secrets.WS_URL || 'http://10.0.2.2:8080/ws' }}
+        run: |
+          npm install
+          npm run build
+
+      - name: Add/Sync Capacitor Android project
+        working-directory: frontend
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Build Debug APK
+        working-directory: frontend/android
+        run: ./gradlew assembleDebug
+
+      - name: Upload TaskSphere APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tasksphere-debug-apk
+          path: frontend/android/app/build/outputs/apk/debug/app-debug.apk

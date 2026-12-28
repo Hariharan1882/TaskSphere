@@ -1,0 +1,34 @@
+# ==============================================================================
+# TaskSphere Cloud PostgreSQL Profile (Neon / Supabase / Render / Railway)
+# Activate with: SPRING_PROFILES_ACTIVE=cloud
+# Supply credentials via environment variables — NEVER commit secrets to Git!
+# ==============================================================================
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:5}
+      minimum-idle: 1
+      connection-timeout: 30000
+      idle-timeout: 300000
+      max-lifetime: 900000
+      keepalive-time: 120000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+app:
+  seed:
+    enabled: ${APP_SEED_ENABLED:true}
